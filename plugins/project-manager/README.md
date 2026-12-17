@@ -182,8 +182,8 @@ updated: 2026-12-17
 
 ## 常见问题
 
-**Q：重启后 `/pm` 没出现？**
-用 `claude plugin list` 确认 `project-manager@skills-dir` 已启用；再跑 `claude plugin validate ~/.claude/skills/project-manager` 检查格式，然后重启 Claude Code。
+**Q：重启后 `/project-manager` / `/pm` 没出现？**
+用 `claude plugin list` 确认 `project-manager@kk-plugins` 已启用；再跑 `claude plugin validate plugins/project-manager` 检查格式，然后 `/reload-plugins` 或重启 Claude Code。
 
 **Q：fzf 报 `inappropriate ioctl for device`？**
 fzf 需要真实终端。在 Claude Code 的交互式会话里正常；在无 TTY 环境（CI、后台脚本）不可用，属正常现象。
