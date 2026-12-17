@@ -1,6 +1,6 @@
 {
   "name": "project-manager",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "本地多项目管理：用 /project-manager:pm <子命令> 管理多个项目，每项目一个文件夹，进度实时写盘。",
   "author": {
     "name": "kk"
