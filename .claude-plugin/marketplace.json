@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "kk-plugins",
+  "description": "kk 的个人 Claude Code 插件市场",
+  "owner": {
+    "name": "kk"
+  },
+  "plugins": [
+    {
+      "name": "project-manager",
+      "description": "本地多项目管理：用 /project-manager（或 /pm）<子命令> 管理多个项目，每项目一个文件夹，进度实时写盘。",
+      "author": {
+        "name": "kk"
+      },
+      "source": "./plugins/project-manager",
+      "category": "productivity",
+      "homepage": "https://github.com/maengyi-kim/claude-project-manager/tree/main/plugins/project-manager"
+    }
+  ]
+}
