@@ -6,7 +6,7 @@ kk 的个人 Claude Code 插件市场（marketplace）。
 
 | 插件 | 说明 |
 |---|---|
-| [project-manager](plugins/project-manager) | 本地多项目管理，命令：`/project-manager`（或 `/pm`） |
+| [project-manager](plugins/project-manager) | 本地多项目管理，命令：`/project-manager:pm`（命令名 `pm`） |
 
 ## 安装
 

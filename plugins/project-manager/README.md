@@ -1,14 +1,14 @@
 # project-manager
 
-> 本地多项目管理插件（Claude Code Plugin）。用 `/pm <子命令>` 管理多个项目：**每个项目一个文件夹，进度实时写盘**。
+> 本地多项目管理插件（Claude Code Plugin）。插件名 `project-manager`、命令名 `pm`，所以实际输入 `/project-manager:pm <子命令>` 管理多个项目：**每个项目一个文件夹，进度实时写盘**。
 
 ## 这是什么
 
-`project-manager` 是一个给 [Claude Code](https://claude.com/claude-code) 用的插件，提供一个 `/pm` 命令，帮你长期管理多个项目。核心设计：
+`project-manager` 是一个给 [Claude Code](https://claude.com/claude-code) 用的插件，提供一个命令 `pm`（Claude Code 会加上插件名前缀，即 `/project-manager:pm`），帮你长期管理多个项目。核心设计：
 
 - **一项目一文件夹** —— 每个项目是主目录下的一个子文件夹，结构清晰
 - **状态落盘** —— 进度存在每个项目的 `status.md` 文件里，不依赖 AI 的对话记忆，跨会话不丢
-- **命令驱动** —— 所有操作走 `/pm <子命令>`，不需要记提示词
+- **命令驱动** —— 所有操作走 `/project-manager:pm <子命令>`，不需要记提示词
 - **fzf 交互** —— 加载 / 切换 / 查看 / 归档 / 删除 / 完成任务时弹出列表，用 ↑/↓ 键选择
 
 ## 功能特性
@@ -46,7 +46,7 @@ fzf --version
 
 ## 安装插件
 
-本仓库是一个 Claude Code **插件市场（marketplace）**：根目录的 `.claude-plugin/marketplace.json` 描述市场，`plugins/project-manager/` 是插件本体（`commands/` 下提供 `/project-manager` 与 `/pm` 两个命令）。
+本仓库是一个 Claude Code **插件市场（marketplace）**：根目录的 `.claude-plugin/marketplace.json` 描述市场，`plugins/project-manager/` 是插件本体（`commands/` 下提供 `pm` 命令，即 `/project-manager:pm`）。
 
 ### 从 marketplace 安装（推荐）
 
@@ -76,34 +76,36 @@ claude plugin validate .
 重启 Claude Code 后，在对话框输入：
 
 ```text
-/pm help                  # 查看全部子命令
-/pm new 我的项目           # 新建一个项目
-/pm load                  # 加载项目（弹 fzf 列表，上下键选）
-/pm log 写完了需求文档      # 记录一条进度
-/pm list                  # 查看所有项目总览
+/project-manager:pm help                  # 查看全部子命令
+/project-manager:pm new 我的项目           # 新建一个项目
+/project-manager:pm load                  # 加载项目（弹 fzf 列表，上下键选）
+/project-manager:pm log 写完了需求文档      # 记录一条进度
+/project-manager:pm list                  # 查看所有项目总览
 ```
 
 ## 命令参考
 
-| 命令 | 说明 |
+> 表格中的 `pm` 是命令名，实际输入时带上插件名前缀：`/project-manager:pm <子命令>`。
+
+| 子命令 | 说明 |
 |---|---|
-| `/pm help` | 查看全部子命令及用法 |
-| `/pm set-root <路径>` | 设置主目录（所有项目的父目录） |
-| `/pm list` | 列出所有项目及状态总览 |
-| `/pm new <名称>` | 新建项目（自动生成 status.md） |
-| `/pm load` | 加载项目（fzf 选择，并显示详情） |
-| `/pm switch` | 切换项目（fzf 选择，仅换当前项目） |
-| `/pm show` | 查看项目详情（fzf 选择） |
-| `/pm log <内容>` | 记录进度（实时写盘，带时间戳） |
-| `/pm task add <内容>` | 向当前项目添加任务 |
-| `/pm task done` | 完成任务（fzf 列出未完成任务供选择） |
-| `/pm status <状态>` | 修改当前项目状态 |
-| `/pm review` | 周回顾：完成 / 滞后 / 风险 / 下周重点 |
-| `/pm risk` | 风险扫描：列出阻塞或有卡点的项目 |
-| `/pm archive` | 归档项目（fzf 选择，移入 `归档/`） |
-| `/pm delete` | 删除项目（fzf 选择，需二次确认） |
-| `/pm find <关键词>` | 按名称搜索项目 |
-| `/pm filter <状态>` | 按状态筛选项目 |
+| `pm help` | 查看全部子命令及用法 |
+| `pm set-root <路径>` | 设置主目录（所有项目的父目录） |
+| `pm list` | 列出所有项目及状态总览 |
+| `pm new <名称>` | 新建项目（自动生成 status.md） |
+| `pm load` | 加载项目（fzf 选择，并显示详情） |
+| `pm switch` | 切换项目（fzf 选择，仅换当前项目） |
+| `pm show` | 查看项目详情（fzf 选择） |
+| `pm log <内容>` | 记录进度（实时写盘，带时间戳） |
+| `pm task add <内容>` | 向当前项目添加任务 |
+| `pm task done` | 完成任务（fzf 列出未完成任务供选择） |
+| `pm status <状态>` | 修改当前项目状态 |
+| `pm review` | 周回顾：完成 / 滞后 / 风险 / 下周重点 |
+| `pm risk` | 风险扫描：列出阻塞或有卡点的项目 |
+| `pm archive` | 归档项目（fzf 选择，移入 `归档/`） |
+| `pm delete` | 删除项目（fzf 选择，需二次确认） |
+| `pm find <关键词>` | 按名称搜索项目 |
+| `pm filter <状态>` | 按状态筛选项目 |
 
 **状态取值**：`待启动`、`进行中`、`阻塞`、`已完成`、`已归档`
 
@@ -124,7 +126,7 @@ claude plugin validate .
 ```
 project-manager/
 ├── .claude-plugin/plugin.json   # 插件 manifest
-├── commands/pm.md               # /pm 命令本体（子命令路由 + 规则）
+├── commands/pm.md               # /project-manager:pm 命令本体（子命令路由 + 规则）
 ├── scripts/pick_project.sh      # fzf 选择器
 └── templates/status_template.md # status.md 模板
 ```
@@ -145,7 +147,7 @@ project-manager/
 | `root` | 主项目目录（所有项目的父目录） |
 | `active` | 当前活动项目名（可为空字符串） |
 
-> 修改主目录更推荐用 `/pm set-root <路径>`，它会自动写回配置。
+> 修改主目录更推荐用 `/project-manager:pm set-root <路径>`，它会自动写回配置。
 
 ## status.md 格式
 
@@ -182,14 +184,14 @@ updated: 2026-12-17
 
 ## 常见问题
 
-**Q：重启后 `/project-manager` / `/pm` 没出现？**
+**Q：重启后 `/project-manager:pm` 没出现？**
 用 `claude plugin list` 确认 `project-manager@kk-plugins` 已启用；再跑 `claude plugin validate plugins/project-manager` 检查格式，然后 `/reload-plugins` 或重启 Claude Code。
 
 **Q：fzf 报 `inappropriate ioctl for device`？**
 fzf 需要真实终端。在 Claude Code 的交互式会话里正常；在无 TTY 环境（CI、后台脚本）不可用，属正常现象。
 
 **Q：怎么改主目录？**
-`/pm set-root <新路径>`。
+`/project-manager:pm set-root <新路径>`。
 
 **Q：删除项目能恢复吗？**
 删除是永久操作（不经过回收站），所以插件强制二次确认。重要项目建议先归档而不是删除。
