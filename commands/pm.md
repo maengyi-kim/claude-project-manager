@@ -21,7 +21,7 @@ allowed-tools: Bash, Read, Write, Edit, Glob
 - 每个项目 = `root` 下的一个子文件夹，内含一个 `status.md`。
 - `root/归档/` 存放已归档项目（`list`、`find`、`filter`、`load`、`switch` 均要排除它）。
 - 若 config.json 不存在，先创建默认值：`root=/home/kk/Development/ws_claude`，`active=""`。
-- 本插件目录：`~/.claude/skills/project-manager/`（脚本、模板都在其下，用绝对路径引用）。
+- 本插件目录：`${CLAUDE_PLUGIN_ROOT}`（插件根目录；`scripts/`、`templates/` 都在其下，用绝对路径引用）。
 
 ## 2. 解析子命令
 
@@ -32,13 +32,13 @@ allowed-tools: Bash, Read, Write, Edit, Glob
 | `help` | 把本表完整列给用户 |
 | `set-root <路径>` | 路径转绝对路径并校验；写入 config 的 `root`；目录不存在则询问是否创建 |
 | `list` | 列出 `root` 下所有子文件夹（排除 `归档`），读取各自 status.md，输出总览表（项目/状态/优先级/截止时间/下一步）；空则提示"暂无项目" |
-| `new <名称>` | 清洗名称非法字符；重名则拒绝；在 `root` 下建文件夹，复制 `templates/status_template.md` 为 status.md（填入名称和当天日期）；询问是否设为 active |
-| `load` | 列出项目名 → 用 `scripts/pick_project.sh` 让用户上下键选择 → 把选中名写入 config 的 `active` → 显示该项目 status.md 详情 |
+| `new <名称>` | 清洗名称非法字符；重名则拒绝；在 `root` 下建文件夹，复制 `${CLAUDE_PLUGIN_ROOT}/templates/status_template.md` 为 status.md（填入名称和当天日期）；询问是否设为 active |
+| `load` | 列出项目名 → 用 `${CLAUDE_PLUGIN_ROOT}/scripts/pick_project.sh` 让用户上下键选择 → 把选中名写入 config 的 `active` → 显示该项目 status.md 详情 |
 | `switch` | 同 `load`，但只切换 active，不显示详情 |
 | `show` | 弹 fzf 列表选项目 → 显示该项目 status.md 详情 |
 | `log <内容>` | 向 active 项目 status.md 追加一条带时间戳的进度日志，并更新头部 `updated`；立即写盘 |
 | `task add <内容>` | 向 active 项目 status.md 的「## 任务」节追加一行 `- [ ] <内容>`；立即写盘 |
-| `task done` | 列出 active 项目未完成任务 → `scripts/pick_project.sh` 选择 → 把选中行改为 `- [x]`；立即写盘 |
+| `task done` | 列出 active 项目未完成任务 → `${CLAUDE_PLUGIN_ROOT}/scripts/pick_project.sh` 选择 → 把选中行改为 `- [x]`；立即写盘 |
 | `status <状态>` | 把 active 项目状态改为给定值（待启动/进行中/阻塞/已完成/已归档），写回 status.md |
 | `review` | 汇总所有项目：本周完成 / 滞后 / 风险最高的项目 / 下周重点 |
 | `risk` | 列出状态=阻塞，或「卡点」非空且非"无"的项目 |
@@ -81,7 +81,7 @@ updated: 2026-12-17
 
 1. `log`、`task`、`status` 等一切变更，必须在当轮用工具写回 status.md，不得只回复"已记录"。
 2. `delete`、`archive` 等破坏性操作，必须先向用户确认再执行。
-3. 交互选择一律用 `~/.claude/skills/project-manager/scripts/pick_project.sh`（内部调 fzf，支持 ↑/↓ 移动、回车确认、Esc 取消；用户取消时脚本以非 0 退出）。适用命令：`load`、`switch`、`show`、`archive`、`delete`、`task done`。
+3. 交互选择一律用 `${CLAUDE_PLUGIN_ROOT}/scripts/pick_project.sh`（内部调 fzf，支持 ↑/↓ 移动、回车确认、Esc 取消；用户取消时脚本以非 0 退出）。适用命令：`load`、`switch`、`show`、`archive`、`delete`、`task done`。
 4. 文件读写用绝对路径；路径里的 `~` 先展开成 `$HOME`。
 5. 进度日志每条都要带时间戳（格式 `YYYY-MM-DD HH:MM`）。
 6. 修改 status.md 时保持头部 YAML 与正文结构完整，不要破坏格式。

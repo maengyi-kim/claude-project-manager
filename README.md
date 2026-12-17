@@ -46,23 +46,34 @@ fzf --version
 
 ## 安装插件
 
-```bash
-# 1. 克隆仓库
-git clone https://github.com/maengyi-kim/claude-project-manager.git
+本仓库即是一个 Claude Code **插件（plugin）**：根目录含 `.claude-plugin/plugin.json`，`commands/` 下是 `/pm` 命令。
 
-# 2. 复制到 Claude Code 的 skills 目录
+### 方式一：本地安装（个人使用，推荐）
+
+放入 Claude Code 的本地插件目录（`~/.claude/skills/`，即 `claude plugin init` 的默认位置），下次会话自动加载为 `project-manager@skills-dir`：
+
+```bash
+git clone https://github.com/maengyi-kim/claude-project-manager.git
 mkdir -p ~/.claude/skills
 cp -r claude-project-manager ~/.claude/skills/project-manager
 
-# 3. 重启 Claude Code 后生效
+# 或改用软链接，方便后续 git pull 更新：
+# ln -s "$(pwd)/claude-project-manager" ~/.claude/skills/project-manager
 ```
 
-> 也可以不复制、改用软链接，方便后续 `git pull` 更新：
->
-> ```bash
-> mkdir -p ~/.claude/skills
-> ln -s "$(pwd)/claude-project-manager" ~/.claude/skills/project-manager
-> ```
+校验插件格式是否合规：
+
+```bash
+claude plugin validate ~/.claude/skills/project-manager
+```
+
+### 方式二：从 marketplace 安装（发布后）
+
+```bash
+/plugin install project-manager --marketplace maengyi-kim/claude-project-manager
+```
+
+> 方式二需要仓库根目录按 marketplace 规范提供 `.claude-plugin/marketplace.json` 并发布后可用。
 
 ## 快速开始
 
@@ -112,10 +123,10 @@ cp -r claude-project-manager ~/.claude/skills/project-manager
     └── 项目C/
 ```
 
-插件结构：
+插件结构（命令内统一用 `${CLAUDE_PLUGIN_ROOT}` 引用插件根目录，避免硬编码安装路径）：
 
 ```
-~/.claude/skills/project-manager/
+project-manager/
 ├── .claude-plugin/plugin.json   # 插件 manifest
 ├── commands/pm.md               # /pm 命令本体（子命令路由 + 规则）
 ├── scripts/pick_project.sh      # fzf 选择器
@@ -176,7 +187,7 @@ updated: 2026-12-17
 ## 常见问题
 
 **Q：重启后 `/pm` 没出现？**
-确认插件在 `~/.claude/skills/project-manager/`，且 `.claude-plugin/plugin.json` 存在；然后重启 Claude Code。
+用 `claude plugin list` 确认 `project-manager@skills-dir` 已启用；再跑 `claude plugin validate ~/.claude/skills/project-manager` 检查格式，然后重启 Claude Code。
 
 **Q：fzf 报 `inappropriate ioctl for device`？**
 fzf 需要真实终端。在 Claude Code 的交互式会话里正常；在无 TTY 环境（CI、后台脚本）不可用，属正常现象。
