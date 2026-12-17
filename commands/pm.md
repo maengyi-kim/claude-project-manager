@@ -35,15 +35,15 @@ allowed-tools: Bash, Read, Write, Edit, Glob
 | `new <名称>` | 清洗名称非法字符；重名则拒绝；在 `root` 下建文件夹，复制 `templates/status_template.md` 为 status.md（填入名称和当天日期）；询问是否设为 active |
 | `load` | 列出项目名 → 用 `scripts/pick_project.sh` 让用户上下键选择 → 把选中名写入 config 的 `active` → 显示该项目 status.md 详情 |
 | `switch` | 同 `load`，但只切换 active，不显示详情 |
-| `show [名称]` | 显示指定项目详情；缺省显示 active 项目（active 为空则提示先 `load` 或 `new`） |
+| `show` | 弹 fzf 列表选项目 → 显示该项目 status.md 详情 |
 | `log <内容>` | 向 active 项目 status.md 追加一条带时间戳的进度日志，并更新头部 `updated`；立即写盘 |
 | `task add <内容>` | 向 active 项目 status.md 的「## 任务」节追加一行 `- [ ] <内容>`；立即写盘 |
 | `task done` | 列出 active 项目未完成任务 → `scripts/pick_project.sh` 选择 → 把选中行改为 `- [x]`；立即写盘 |
 | `status <状态>` | 把 active 项目状态改为给定值（待启动/进行中/阻塞/已完成/已归档），写回 status.md |
 | `review` | 汇总所有项目：本周完成 / 滞后 / 风险最高的项目 / 下周重点 |
 | `risk` | 列出状态=阻塞，或「卡点」非空且非"无"的项目 |
-| `archive <名称>` | 把该项目文件夹移入 `root/归档/`，status.md 状态改为已归档 |
-| `delete <名称>` | 删除项目文件夹，**必须先向用户二次确认** |
+| `archive` | 弹 fzf 列表选项目 → 移入 `root/归档/`，status.md 状态改为已归档 |
+| `delete` | 弹 fzf 列表选项目 → **先二次确认** → 删除项目文件夹 |
 | `find <关键词>` | 按名称搜索项目 |
 | `filter <状态>` | 列出指定状态的所有项目 |
 
@@ -81,7 +81,7 @@ updated: 2026-12-17
 
 1. `log`、`task`、`status` 等一切变更，必须在当轮用工具写回 status.md，不得只回复"已记录"。
 2. `delete`、`archive` 等破坏性操作，必须先向用户确认再执行。
-3. 交互选择一律用 `~/.claude/skills/project-manager/scripts/pick_project.sh`（内部调 fzf，支持 ↑/↓ 移动、回车确认、Esc 取消；用户取消时脚本以非 0 退出）。
+3. 交互选择一律用 `~/.claude/skills/project-manager/scripts/pick_project.sh`（内部调 fzf，支持 ↑/↓ 移动、回车确认、Esc 取消；用户取消时脚本以非 0 退出）。适用命令：`load`、`switch`、`show`、`archive`、`delete`、`task done`。
 4. 文件读写用绝对路径；路径里的 `~` 先展开成 `$HOME`。
 5. 进度日志每条都要带时间戳（格式 `YYYY-MM-DD HH:MM`）。
 6. 修改 status.md 时保持头部 YAML 与正文结构完整，不要破坏格式。
