@@ -1,0 +1,7 @@
+{
+  "name": "project-manager",
+  "description": "本地多项目管理：用 /pm <子命令> 管理多个项目，每项目一个文件夹，进度实时写盘。",
+  "author": {
+    "name": "kk"
+  }
+}
